@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Creating A Form</title>
+
+  <style>
+    body {
+      font-family: serif;
+      background-color: rgb(204, 149, 82);
+    }
+
+    .din {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    label {
+      width: 150px;
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      width: 200px;
+      padding: 5px;
+    }
+
+    .hobbies {
+      margin-left: 150px;
+    }
+
+    .buttons {
+      margin-left: 150px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>STUDENT FORM</h1>
+
+<form onsubmit="return Validate()">
+
+  <div class="din">
+    <label>Students Name :</label>
+    <input type="text" id="name" placeholder="Eg. DINESH M">
+  </div>
+
+  <div class="din">
+    <label>Mail id :</label>
+    <input type="text" id="mailid" placeholder="mail id">
+  </div>
+
+  <div class="din">
+    <label>Mobile Number :</label>
+    <input type="text" id="mobile" placeholder="10 digit Mobile number">
+  </div>
+
+  <div class="din">
+    <label>Gender :</label>
+    <input type="radio" name="gender"> Male
+    <input type="radio" name="gender"> Female
+  </div>
+
+  <div class="din">
+    <label>Hobbies :</label>
+  </div>
+
+  <div class="hobbies">
+    <input type="checkbox"> Reading <br>
+    <input type="checkbox"> Writing <br>
+    <input type="checkbox"> Cooking <br>
+    <input type="checkbox"> Sports <br>
+    <input type="checkbox"> Watching Movies
+  </div>
+
+  <div class="buttons">
+    <input type="submit">
+    <input type="reset">
+  </div>
+
+</form>
+
+<script>
+function Validate() {
+  let name = document.getElementById("name").value;
+  let mailid = document.getElementById("mailid").value;
+  let mobile = document.getElementById("mobile").value;
+  let gender = document.querySelector('input[name="gender"]:checked');
+
+  if (name === "") {
+    alert("Name need to be filled");
+    return false;
+  }
+
+  if (mailid === "") {
+    alert("Mail id need to enter");
+    return false;
+  }
+
+  if (gender === null) {
+    alert("Please select gender");
+    return false;
+  }
+
+  if (mobile.length !== 10 || isNaN(mobile)) {
+    alert("Enter valid 10 digit mobile number");
+    return false;
+  }
+
+  alert("Form Submitted Successfully");
+  return true;
+}
+</script>
+
+</body>
+</html>
